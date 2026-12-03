@@ -1,0 +1,526 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Navidad en la ciudad - Examen UT4</title>
+
+    <style>
+        :root {
+            --verde: #153e32;
+            --rojo: #a52b32;
+            --dorado: #d4b16a;
+            --fondo: #f0f3f0;
+            --blanco: #ffffff;
+            --texto: #26332e;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--fondo);
+            color: var(--texto);
+        }
+
+        header {
+            background: var(--verde);
+            color: white;
+            text-align: center;
+            padding: 35px 20px;
+            border-bottom: 5px solid var(--dorado);
+        }
+
+        header h1 {
+            font-size: 36px;
+            margin: 15px 0;
+        }
+
+        header p {
+            margin: 5px 0;
+        }
+
+        .centro {
+            color: var(--dorado);
+            font-size: 14px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .alumno {
+            background: white;
+            padding: 20px 25px;
+            border-radius: 10px;
+            border-left: 5px solid var(--dorado);
+            margin-bottom: 25px;
+        }
+
+        .alumno h2 {
+            margin-top: 0;
+            color: var(--verde);
+        }
+
+        .consultas {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .consulta {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #dce4df;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .consulta h2 {
+            font-size: 17px;
+            line-height: 1.5;
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+
+        .numero {
+            display: inline-block;
+            background: var(--verde);
+            color: white;
+            padding: 5px 9px;
+            border-radius: 5px;
+            margin-right: 5px;
+            font-size: 14px;
+        }
+
+        .enunciado {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        .resultado {
+            background: #f4f7f5;
+            border-left: 4px solid #397c55;
+            padding: 15px;
+            border-radius: 4px;
+            min-height: 55px;
+        }
+
+        .valor {
+            font-size: 30px;
+            font-weight: bold;
+            color: var(--verde);
+        }
+
+        .pendiente {
+            color: #999;
+            font-style: italic;
+        }
+
+        ul {
+            padding-left: 20px;
+            margin: 0;
+        }
+
+        li {
+            padding: 5px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #e2ebe5;
+            color: var(--verde);
+        }
+
+        td:last-child,
+        th:last-child {
+            text-align: center;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #777;
+            font-size: 13px;
+        }
+
+        @media (max-width: 750px) {
+            .consultas {
+                grid-template-columns: 1fr;
+            }
+
+            header h1 {
+                font-size: 28px;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+
+            main {
+                max-width: 100%;
+                margin: 15px auto;
+            }
+
+            .consulta {
+                break-inside: avoid;
+                box-shadow: none;
+            }
+
+            header {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <p class="centro">IES Hermanos Machado · 2.º DAW</p>
+
+    <h1>🎄 Navidad en la ciudad 🎄</h1>
+
+    <p>Desarrollo Web en Entorno Servidor</p>
+    <p>UT4. Persistencia y ORM de Django</p>
+</header>
+
+<main>
+
+    <section class="alumno">
+        <h2>Resultados del examen</h2>
+
+        <strong>Alumno/a:</strong> {{ alumno }}
+    </section>
+
+    <div class="consultas">
+
+        <!-- CONSULTA 01 -->
+
+        <section class="consulta">
+            <h2>
+                <span class="numero">C01</span>
+                Actividades no canceladas
+            </h2>
+
+            <p class="enunciado">
+                Número total de actividades no canceladas.
+            </p>
+
+            <div class="resultado">
+                {% if c01 is None %}
+                    <span class="pendiente">Pendiente de resolver</span>
+                {% else %}
+                    <span class="valor">{{ c01 }}</span>
+                {% endif %}
+            </div>
+        </section>
+
+
+        <!-- CONSULTA 02 -->
+
+        <section class="consulta">
+            <h2>
+                <span class="numero">C02</span>
+                Actividades gratuitas
+            </h2>
+
+            <p class="enunciado">
+                Nombres de las actividades gratuitas y no canceladas,
+                ordenadas alfabéticamente.
+            </p>
+
+            <div class="resultado">
+                {% if c02 is None %}
+                    <span class="pendiente">Pendiente de resolver</span>
+                {% else %}
+                    <ul>
+                        {% for nombre in c02 %}
+                            <li>{{ nombre }}</li>
+                        {% empty %}
+                            <li>Sin resultados</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+        </section>
+
+
+        <!-- CONSULTA 03 -->
+
+        <section class="consulta">
+            <h2>
+                <span class="numero">C03</span>
+                Actividades entre 5 y 10 euros
+            </h2>
+
+            <p class="enunciado">
+                Nombres de las actividades no canceladas cuyo precio
+                esté entre 5 y 10 euros, ambos incluidos,
+                ordenadas por fecha ascendente.
+            </p>
+
+            <div class="resultado">
+                {% if c03 is None %}
+                    <span class="pendiente">Pendiente de resolver</span>
+                {% else %}
+                    <ul>
+                        {% for nombre in c03 %}
+                            <li>{{ nombre }}</li>
+                        {% empty %}
+                            <li>Sin resultados</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+        </section>
+
+
+        <!-- CONSULTA 04 -->
+
+        <section class="consulta">
+            <h2>
+                <span class="numero">C04</span>
+                Actividades en Plaza Mayor
+            </h2>
+
+            <p class="enunciado">
+                Nombres de las actividades celebradas en Plaza Mayor,
+                ordenadas por fecha ascendente.
+            </p>
+
+            <div class="resultado">
+                {% if c04 is None %}
+                    <span class="pendiente">Pendiente de resolver</span>
+                {% else %}
+                    <ul>
+                        {% for nombre in c04 %}
+                            <li>{{ nombre }}</li>
+                        {% empty %}
+                            <li>Sin resultados</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+        </section>
+
+
+        <!-- CONSULTA 05 -->
+
+        <section class="consulta">
+            <h2>
+                <span class="numero">C05</span>
+                Actividades del Ayuntamiento
+            </h2>
+
+            <p class="enunciado">
+                Nombres de las actividades organizadas por el
+                Ayuntamiento, ordenadas por fecha ascendente.
+            </p>
+
+            <div class="resultado">
+                {% if c05 is None %}
+                    <span class="pendiente">Pendiente de resolver</span>
+                {% else %}
+                    <ul>
+                        {% for nombre in c05 %}
+                            <li>{{ nombre }}</li>
+                        {% empty %}
+                            <li>Sin resultados</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+        </section>
+
+
+        <!-- CONSULTA 06 -->
+
+        <section class="consulta">
+            <h2>
+                <span class="numero">C06</span>
+                Actividades con inscripción
+            </h2>
+
+            <p class="enunciado">
+                Nombres de las actividades cuya ficha informativa
+                requiere inscripción, ordenadas por fecha ascendente.
+            </p>
+
+            <div class="resultado">
+                {% if c06 is None %}
+                    <span class="pendiente">Pendiente de resolver</span>
+                {% else %}
+                    <ul>
+                        {% for nombre in c06 %}
+                            <li>{{ nombre }}</li>
+                        {% empty %}
+                            <li>Sin resultados</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+        </section>
+
+
+        <!-- CONSULTA 07 -->
+
+        <section class="consulta">
+            <h2>
+                <span class="numero">C07</span>
+                Precio medio
+            </h2>
+
+            <p class="enunciado">
+                Precio medio de todas las actividades de pago
+                que no están canceladas.
+            </p>
+
+            <div class="resultado">
+                {% if c07 is None %}
+                    <span class="pendiente">Pendiente de resolver</span>
+                {% else %}
+                    <span class="valor">
+                        {{ c07|floatformat:2 }} €
+                    </span>
+                {% endif %}
+            </div>
+        </section>
+
+
+        <!-- CONSULTA 08 -->
+
+        <section class="consulta">
+            <h2>
+                <span class="numero">C08</span>
+                Actividades por lugar
+            </h2>
+
+            <p class="enunciado">
+                Nombre de cada lugar y número de actividades asociadas,
+                incluyendo las canceladas. Orden alfabético por lugar.
+            </p>
+
+            <div class="resultado">
+                {% if c08 is None %}
+                    <span class="pendiente">Pendiente de resolver</span>
+                {% else %}
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Lugar</th>
+                                <th>Actividades</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for lugar in c08 %}
+                                <tr>
+                                    <td>{{ lugar.nombre }}</td>
+                                    <td>{{ lugar.total }}</td>
+                                </tr>
+                            {% empty %}
+                                <tr>
+                                    <td colspan="2">Sin resultados</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                {% endif %}
+            </div>
+        </section>
+
+
+        <!-- CONSULTA 09 -->
+
+        <section class="consulta">
+            <h2>
+                <span class="numero">C09</span>
+                Actividades sin ficha informativa
+            </h2>
+
+            <p class="enunciado">
+                Nombres de las actividades que no tienen ficha
+                informativa, ordenadas por fecha ascendente.
+            </p>
+
+            <div class="resultado">
+                {% if c09 is None %}
+                    <span class="pendiente">Pendiente de resolver</span>
+                {% else %}
+                    <ul>
+                        {% for nombre in c09 %}
+                            <li>{{ nombre }}</li>
+                        {% empty %}
+                            <li>Sin resultados</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+        </section>
+
+
+        <!-- CONSULTA 10 -->
+
+        <section class="consulta">
+            <h2>
+                <span class="numero">C10</span>
+                Organizadores con mayor participación
+            </h2>
+
+            <p class="enunciado">
+                Nombres de los organizadores que participan en
+                tres o más actividades, ordenados alfabéticamente.
+            </p>
+
+            <div class="resultado">
+                {% if c10 is None %}
+                    <span class="pendiente">Pendiente de resolver</span>
+                {% else %}
+                    <ul>
+                        {% for nombre in c10 %}
+                            <li>{{ nombre }}</li>
+                        {% empty %}
+                            <li>Sin resultados</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+        </section>
+
+    </div>
+
+</main>
+
+<footer>
+    IES Hermanos Machado · Desarrollo Web en Entorno Servidor
+    <br>
+    Curso 2026/2027
+</footer>
+
+</body>
+</html>
